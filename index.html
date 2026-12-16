@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sukhras Tradelinks LLP | Import, Export & Wholesale Trading, Chennai</title>
+<meta name="description" content="Sukhras Tradelinks LLP, T Nagar, Chennai. Import, export and wholesale trading of agro products and automobiles, plus hotel and restaurant businesses." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Tailwind, React and Babel load from CDNs: no install or build needed -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: { colors: {
+      ink: "#062B3A", deep: "#041F2A", peacock: "#0E7C86",
+      gold: "#F4B73F", hib: "#D93A6E", foam: "#E6F4F1"
+    } } }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.9/babel.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #E6F4F1; color: #062B3A; font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .font-display { font-family: 'Unbounded', system-ui, sans-serif; }
+  .kolam { background-image: radial-gradient(circle, rgba(255,255,255,.55) 1.5px, transparent 1.6px); background-size: 26px 26px; }
+  .route-line { animation: dash 1.6s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -22; } }
+  .pulse { transform-origin: 392px 190px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.25); opacity: 1; } }
+  .hero-in { opacity: 0; transform: translateY(30px); animation: heroIn 1s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes heroIn { to { opacity: 1; transform: none; } }
+  .swap { animation: swap .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes swap { from { opacity: 0; transform: translateX(28px) scale(.98); } to { opacity: 1; transform: none; } }
+  .progress { width: 0; animation: fill 5.5s linear forwards; }
+  @keyframes fill { to { width: 100%; } }
+  .marquee { animation: marquee 32s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .ship { animation: sail 26s linear infinite; }
+  @keyframes sail { from { transform: translateX(-30vw); } to { transform: translateX(105vw); } }
+  .bob { animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-1deg); } }
+  .wave { animation: waveMove 14s linear infinite; }
+  .wave2 { animation: waveMove 9s linear infinite reverse; }
+  @keyframes waveMove { to { transform: translateX(-50%); } }
+  .float { animation: float 5s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  .trackfill { width: 0; animation: track 5s ease-in-out infinite alternate; }
+  @keyframes track { to { width: 68%; } }
+  .glowdrift { animation: drift 12s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(40px,-30px) scale(1.15); } }
+  .steam { animation: steam 3s ease-in-out infinite; }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+  .twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) {
+    .route-line,.pulse,.hero-in,.marquee,.ship,.bob,.wave,.wave2,.float,.trackfill,.glowdrift,.swap,.steam,.twinkle { animation: none !important; opacity: 1; transform: none; }
+    .progress { animation: none; width: 100%; }
+    .trackfill { width: 68%; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>Please enable JavaScript to view this website.</noscript>
+
+<script type="text/babel" data-presets="react">
+/* ==================================================================
+   SUKHRAS TRADELINKS LLP  (React + Tailwind + JavaScript)
+
+   1. FORM EMAIL: get a free Access Key at https://web3forms.com using the
+      business owner's email, then paste it into WEB3FORMS_ACCESS_KEY.
+      The form only sends once the site is opened from a web host or a
+      local server (not from inside a preview that blocks network calls).
+   2. HERO VIDEO (optional): put a clip at  hero.mp4  next to this file.
+   3. PHOTOS: the site already uses free Pexels photos. To use your own,
+      put files in an  images  folder named hero.jpg, port.jpg, farm.jpg,
+      banner.jpg, agro.jpg, auto.jpg, hotel.jpg, food.jpg. Yours load first.
+   4. Edit CONTACT below with the real details.
+================================================================== */
+const { useState, useEffect, useRef } = React;
+
+const WEB3FORMS_ACCESS_KEY = "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE";
+const HERO_VIDEO = "hero.mp4";
+
+const CONTACT = {
+  phone: "+91 98765 43210",
+  email: "info@sukhrastradelinks.com",
+  address: "T Nagar, Chennai, Tamil Nadu 600017, India",
+  hours: "Mon – Sat, 9:30 am – 6:30 pm IST",
+};
+
+const INK = "#062B3A", TEAL = "#0E7C86", GOLD = "#F4B73F", PINK = "#D93A6E", FOAM = "#E6F4F1";
+const g = (a, b) => `linear-gradient(135deg, ${a}, ${b})`;
+
+/* ---------- real photographs (free Pexels photos) ----------
+   Each photo first tries your own file in the images folder, then the
+   Pexels link. Add your own photos with the same names to replace them:
+   hero.jpg  port.jpg  farm.jpg  banner.jpg  agro.jpg  auto.jpg  hotel.jpg  food.jpg */
+const px = (path) => `https://images.pexels.com/photos/${path}?auto=compress&cs=tinysrgb&w=1400`;
+const IMG = {
+  hero: px("4700621/pexels-photo-4700621.jpeg"),
+  port: px("3057960/pexels-photo-3057960.jpeg"),
+  port2: px("32281093/pexels-photo-32281093/free-photo-of-aerial-view-of-busy-shipping-port-with-cranes.jpeg"),
+  agro: px("1838552/pexels-photo-1838552.jpeg"),
+  farmer: px("235731/pexels-photo-235731.jpeg"),
+  auto: px("14463716/pexels-photo-14463716.jpeg"),
+  hotel: px("27675673/pexels-photo-27675673.jpeg"),
+  food: px("31199041/pexels-photo-31199041/free-photo-of-traditional-south-indian-idli-with-sambar-and-chutney.jpeg"),
+};
+
+function Photo({ srcs, alt = "", eager = false, className = "absolute inset-0 h-full w-full object-cover" }) {
+  const [i, setI] = useState(0);
+  if (i >= srcs.length) return null;
+  return <img src={srcs[i]} alt={alt} loading={eager ? "eager" : "lazy"} referrerPolicy="no-referrer" onError={() => setI(i + 1)} className={className} />;
+}
+
+/* ---------- data ---------- */
+const divisions = [
+  { key: "Agro", title: "Agro Products", emoji: "🌾", c: ["#0E7C86", "#0A4D5C"], srcs: ["images/agro.jpg", IMG.agro],
+    text: "Rice, spices, pulses, tea and coconut products sourced from Tamil Nadu and Kerala farms, graded and packed for wholesale buyers overseas.",
+    items: ["Basmati & Ponni rice", "Turmeric, pepper, cardamom", "Pulses & lentils", "Coconut & tea"] },
+  { key: "Auto", title: "Automobiles", emoji: "🚗", c: ["#D93A6E", "#8F1F49"], srcs: ["images/auto.jpg", IMG.auto],
+    text: "New and pre-owned cars, commercial vehicles, two-wheelers and genuine spare parts for dealers and fleet buyers, with documents and shipping handled.",
+    items: ["Passenger cars & SUVs", "Commercial vehicles", "Two-wheelers", "Genuine spare parts"] },
+  { key: "Hotel", title: "Hotel & Hospitality", emoji: "🏨", c: ["#E9A62B", "#B8730A"], srcs: ["images/hotel.jpg", IMG.hotel],
+    text: "Comfortable stays for business travellers and trade delegates in the heart of T Nagar, Chennai, close to shops, transport and the airport.",
+    items: ["Business-class rooms", "Group & delegate stays", "Airport transfers", "Meeting spaces"] },
+  { key: "Food", title: "Restaurant Chain", emoji: "🍛", c: ["#7A3FD1", "#4B2394"], srcs: ["images/food.jpg", IMG.food],
+    text: "A growing chain of restaurants serving fresh, consistent South Indian and multi-cuisine meals, supplied from our own agro network.",
+    items: ["Dine-in & takeaway", "Event & bulk catering", "Farm-to-kitchen sourcing", "Franchise enquiries"] },
+];
+
+const products = [
+  ["🍚", "Basmati & Ponni rice", "Export-grade, graded", ["#F4B73F", "#E58E1A"]],
+  ["🌶️", "Spices", "Pepper, cardamom, chilli", ["#D93A6E", "#A6254F"]],
+  ["🟡", "Turmeric", "High-curcumin fingers", ["#F2A516", "#B86F00"]],
+  ["🥥", "Coconut products", "Copra, oil, desiccated", ["#0E7C86", "#0A5560"]],
+  ["🍵", "Tea & coffee", "South Indian estates", ["#2E9F6E", "#1B6E4A"]],
+  ["🚙", "Cars & SUVs", "New and pre-owned", ["#4B6CD9", "#2B3F99"]],
+  ["🏍️", "Two-wheelers", "Bikes and scooters", ["#7A3FD1", "#4B2394"]],
+  ["⚙️", "Auto spares", "Genuine parts, bulk", ["#5F7A8A", "#34505F"]],
+];
+
+const services = [
+  ["Sourcing & quality checks", "Supplier visits, lot inspection and grading before anything is loaded.", "M21 21l-4.3-4.3M10 17a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"],
+  ["Export documentation", "Invoices, packing lists, certificates of origin and customs filings.", "M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"],
+  ["Freight & logistics", "Sea and air freight, container booking, insurance and tracking.", "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"],
+  ["Wholesale supply", "Bulk contracts with steady pricing and scheduled deliveries.", "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"],
+  ["Import facilitation", "Duty guidance, clearance and last-mile delivery within India.", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"],
+  ["Dedicated buyer support", "One named contact on phone or WhatsApp from enquiry to delivery.", "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H4zM17 14h3v5h-3z"],
+];
+
+const steps = [
+  ["Enquiry & samples", "Tell us the product, quantity and port. We send a quote and samples."],
+  ["Quality & contract", "Inspection, grading and a clear contract with agreed pricing."],
+  ["Documents & shipping", "Export paperwork filed and cargo booked on the right vessel."],
+  ["Delivery & support", "Tracking to your port, with a named contact until goods arrive."],
+];
+
+/* sample wording: replace with each company's real, approved feedback */
+const testimonials = [
+  { company: "Lords and King Enterprise", quote: "Consistent quality and shipments that leave on the promised date. Their paperwork is always complete, which saves us days at the port." },
+  { company: "Kaniko Farmer Agro Private Limited", quote: "Sukhras understands farm-origin produce. Grading, packing and loading were handled carefully and our buyers noticed the difference." },
+  { company: "Suriya Narayan Enterprise", quote: "Fair pricing, quick replies and no surprises on freight. We moved from occasional orders to regular monthly supply." },
+  { company: "Srivari Agro Farms Private Limited", quote: "A dependable trading partner. They communicate clearly at every step, from sample approval to final delivery." },
+];
+
+const nav = [["About", "#about"], ["Divisions", "#divisions"], ["Products", "#products"], ["Services", "#services"], ["Reviews", "#testimonials"], ["Contact", "#contact"]];
+
+/* ---------- helpers ---------- */
+function useInView(threshold = 0.12) {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { setSeen(true); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, seen];
+}
+
+function Reveal({ children, delay = 0, className = "" }) {
+  const [ref, seen] = useInView();
+  return (
+    <div ref={ref} style={{ transitionDelay: `${delay}ms` }} className={`transition-all duration-700 ease-out motion-reduce:transition-none ${seen ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"} ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function Counter({ to, suffix = "" }) {
+  const [ref, seen] = useInView(0.4);
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (!seen) return;
+    let raf, start;
+    const tick = (t) => {
+      start = start ?? t;
+      const p = Math.min((t - start) / 1600, 1);
+      setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [seen, to]);
+  return <span ref={ref}>{v}{suffix}</span>;
+}
+
+function Icon({ d, className = "h-6 w-6" }) {
+  return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true"><path d={d} /></svg>);
+}
+
+function Tilt({ children, className = "" }) {
+  const ref = useRef(null);
+  const move = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(800px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-6px)`;
+  };
+  const leave = () => { if (ref.current) ref.current.style.transform = ""; };
+  return (<div ref={ref} onMouseMove={move} onMouseLeave={leave} className={`transition-transform duration-200 ease-out ${className}`}>{children}</div>);
+}
+
+/* ---------- soft wave divider at the bottom of the hero ---------- */
+function Sea() {
+  return (
+    <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 C 240 10, 480 110, 720 60 S 1200 10, 1440 70 V120 H0Z" fill={FOAM} />
+    </svg>
+  );
+}
+
+function ShipmentCard() {
+  return (
+    <div className="float w-full max-w-sm rounded-3xl border border-white/25 bg-white/10 p-6 text-white shadow-2xl backdrop-blur-xl">
+      <div className="flex items-center justify-between text-xs font-semibold">
+        <span className="rounded-full bg-white/15 px-3 py-1">Sample shipment</span>
+        <span className="flex items-center gap-1.5 text-gold"><span className="h-2 w-2 animate-pulse rounded-full bg-gold" /> At sea</span>
+      </div>
+      <p className="mt-5 text-xs text-white/70">Basmati rice · 20 ft container</p>
+      <div className="mt-1 flex items-center justify-between font-display text-xl font-bold"><span>Chennai</span><span className="text-white/40">→</span><span>Jebel Ali</span></div>
+      <div className="relative mt-5 h-2 rounded-full bg-white/20"><div className="trackfill h-full rounded-full" style={{ background: `linear-gradient(90deg,${GOLD},${PINK})` }} /></div>
+      <ul className="mt-5 space-y-2.5 text-sm">
+        {["Quality checked", "Documents filed", "Loaded on vessel", "Arrives in 6 days"].map((t, i) => (
+          <li key={t} className={`flex items-center gap-3 ${i === 3 ? "text-white/60" : "text-white"}`}>
+            <span className={`flex h-5 w-5 items-center justify-center rounded-full ${i === 3 ? "border border-white/40" : "bg-gold text-ink"}`}>{i < 3 && <Icon d="M5 13l4 4L19 7" className="h-3 w-3" />}</span>{t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ---------- global reach map ---------- */
+const ports = [
+  { name: "Dubai", x: 255, y: 118, d: "M392 190 Q330 70 255 118" },
+  { name: "Rotterdam", x: 215, y: 62, d: "M392 190 Q280 -10 215 62" },
+  { name: "Singapore", x: 470, y: 232, d: "M392 190 Q440 190 470 232" },
+  { name: "Durban", x: 238, y: 262, d: "M392 190 Q300 300 238 262" },
+  { name: "Sydney", x: 560, y: 285, d: "M392 190 Q500 190 560 285" },
+];
+
+function RouteMap() {
+  return (
+    <svg viewBox="0 0 640 340" className="h-auto w-full" role="img" aria-label="Trade routes from Chennai to Dubai, Rotterdam, Singapore, Durban and Sydney">
+      <defs><radialGradient id="glow"><stop offset="0" stopColor={GOLD} stopOpacity=".8" /><stop offset="1" stopColor={GOLD} stopOpacity="0" /></radialGradient></defs>
+      {Array.from({ length: 9 }).map((_, r) => Array.from({ length: 16 }).map((__, c) => (<circle key={`${r}-${c}`} cx={20 + c * 40} cy={20 + r * 38} r="1.6" fill="#fff" opacity=".2" />)))}
+      {ports.map((p, i) => (
+        <g key={p.name}>
+          <path d={p.d} fill="none" stroke={GOLD} strokeWidth="1.8" strokeDasharray="5 6" className="route-line" style={{ animationDelay: `${i * 0.25}s` }} />
+          <circle r="4" fill="#fff"><animateMotion dur={`${4 + i * 0.7}s`} repeatCount="indefinite" path={p.d} begin={`${i * 0.5}s`} /></circle>
+          <circle cx={p.x} cy={p.y} r="5.5" fill={INK} stroke={PINK} strokeWidth="2.5" />
+          <text x={p.x + 10} y={p.y + 4} fill="#fff" fontSize="12.5" fontWeight="700">{p.name}</text>
+        </g>
+      ))}
+      <circle cx="392" cy="190" r="36" fill="url(#glow)" className="pulse" />
+      <circle cx="392" cy="190" r="8" fill={GOLD} stroke="#fff" strokeWidth="2" />
+      <text x="405" y="214" fill="#fff" fontSize="15" fontWeight="800">Chennai</text>
+    </svg>
+  );
+}
+
+/* ---------- divisions: interactive tabs ---------- */
+function Divisions() {
+  const [a, setA] = useState(0);
+  const d = divisions[a];
+  return (
+    <div className="mt-14 grid gap-6 lg:grid-cols-5">
+      <div className="flex gap-3 overflow-x-auto pb-2 lg:col-span-2 lg:flex-col lg:overflow-visible" role="tablist" aria-label="Divisions">
+        {divisions.map((x, i) => (
+          <button key={x.key} role="tab" aria-selected={i === a} onClick={() => setA(i)}
+            className={`flex min-w-[15rem] items-center gap-4 rounded-2xl border p-5 text-left transition duration-300 lg:min-w-0 ${i === a ? "border-transparent bg-ink text-white shadow-2xl lg:translate-x-3" : "border-peacock/25 bg-white text-ink hover:border-hib/50"}`}>
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-3xl" style={{ background: g(x.c[0], x.c[1]) }}>{x.emoji}</span>
+            <span>
+              <span className="block font-display text-base font-bold">{x.title}</span>
+              <span className={`text-sm ${i === a ? "text-white/70" : "text-ink/60"}`}>{x.items[0]} and more</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div key={a} className="swap overflow-hidden rounded-[2rem] p-5 text-white shadow-2xl sm:p-8 lg:col-span-3" style={{ background: g(d.c[0], d.c[1]) }}>
+        <div className="relative h-52 overflow-hidden rounded-2xl sm:h-64" style={{ background: d.c[1] }}>
+          <Photo srcs={d.srcs} alt={d.title} />
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/35 px-3 py-1 text-xs font-bold backdrop-blur">{d.title}</span>
+        </div>
+        <h3 className="mt-6 font-display text-2xl font-extrabold sm:text-3xl">{d.title}</h3>
+        <p className="mt-3 text-base leading-relaxed text-white/95 sm:text-lg">{d.text}</p>
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          {d.items.map((it) => (<span key={it} className="rounded-full border border-white/40 bg-white/15 px-4 py-2 text-sm font-semibold">{it}</span>))}
+        </div>
+        <a href="#contact" className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-ink transition hover:-translate-y-0.5 hover:shadow-xl">Enquire now <Icon d="M5 12h14M13 6l6 6-6 6" className="h-5 w-5" /></a>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- testimonials: auto-sliding ---------- */
+function Testimonials() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = testimonials.length;
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setI((v) => (v + 1) % n), 5500);
+    return () => clearInterval(id);
+  }, [paused, n]);
+  const initials = (s) => s.split(" ").filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
+  const t = testimonials[i];
+
+  return (
+    <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} className="mt-14 grid gap-6 lg:grid-cols-5">
+      <div className="flex gap-3 overflow-x-auto pb-2 lg:col-span-2 lg:flex-col lg:overflow-visible">
+        {testimonials.map((x, k) => (
+          <button key={x.company} onClick={() => setI(k)} className={`relative min-w-[16rem] overflow-hidden rounded-2xl border p-4 text-left transition lg:min-w-0 ${k === i ? "border-transparent bg-white text-ink shadow-xl" : "border-white/25 bg-white/10 text-white hover:bg-white/20"}`}>
+            <span className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-bold text-white" style={{ background: g(GOLD, PINK) }}>{initials(x.company)}</span>
+              <span className="font-bold leading-snug">{x.company}</span>
+            </span>
+            {k === i && <span key={`${i}-${paused}`} className={`absolute bottom-0 left-0 h-1 bg-hib ${paused ? "w-full" : "progress"}`} />}
+          </button>
+        ))}
+      </div>
+      <figure key={i} className="swap relative rounded-[2rem] bg-white p-8 shadow-2xl sm:p-12 lg:col-span-3">
+        <svg viewBox="0 0 48 48" className="h-16 w-16" style={{ fill: "rgba(217,58,110,.22)" }}><path d="M10 28c0-8 4-14 12-16v5c-4 1-6 4-6 7h6v12H10zm18 0c0-8 4-14 12-16v5c-4 1-6 4-6 7h6v12H28z" /></svg>
+        <blockquote className="mt-4 text-xl font-semibold leading-relaxed text-ink sm:text-2xl">{t.quote}</blockquote>
+        <figcaption className="mt-8 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-bold text-peacock">{t.company}</span>
+          <span className="flex gap-0.5 text-gold" aria-label="5 out of 5 stars">{Array.from({ length: 5 }).map((_, s) => (<svg key={s} viewBox="0 0 20 20" className="h-5 w-5 fill-current"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L10 15l-5.3 3 1.1-6L1.4 7.8l6-.8z" /></svg>))}</span>
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
+/* ---------- contact form (emails the owner via Web3Forms) ---------- */
+function ContactForm() {
+  const [status, setStatus] = useState("idle");
+  const [msg, setMsg] = useState("");
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    setMsg("");
+    const data = new FormData(form);
+    data.append("access_key", WEB3FORMS_ACCESS_KEY);
+    data.append("subject", "New enquiry from Sukhras Tradelinks website");
+    data.append("from_name", "Sukhras Tradelinks Website");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+      const json = await res.json();
+      if (json.success) { setStatus("success"); form.reset(); }
+      else { setStatus("error"); setMsg(json.message || "We could not send your enquiry. Please try again or call us."); }
+    } catch (err) {
+      setStatus("error");
+      setMsg("No connection. Please check your internet and try again, or call us.");
+    }
+  }
+
+  const field = "mt-1 w-full rounded-xl border border-peacock/25 bg-foam/60 px-4 py-3 text-ink placeholder:text-ink/40 transition focus:border-hib focus:outline-none focus:ring-2 focus:ring-hib/30";
+  const label = "block text-sm font-semibold text-ink";
+
+  if (status === "success") {
+    return (
+      <div className="swap rounded-[2rem] bg-white p-10 text-center shadow-2xl" role="status">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gold text-ink"><Icon d="M5 13l4 4L19 7" className="h-8 w-8" /></div>
+        <h3 className="font-display text-2xl font-bold text-ink">Enquiry sent</h3>
+        <p className="mt-2 text-ink/70">Thank you. Our team will reply to your email within one working day.</p>
+        <button onClick={() => setStatus("idle")} className="mt-6 text-sm font-bold text-peacock underline underline-offset-4">Send another enquiry</button>
+      </div>
+    );
+  }
+  return (
+    <form onSubmit={onSubmit} className="rounded-[2rem] bg-white p-6 shadow-2xl sm:p-10">
+      <h3 className="font-display text-xl font-bold text-ink">Send us an enquiry</h3>
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <label className={label}>Your name<input required name="name" type="text" placeholder="Full name" className={field} /></label>
+        <label className={label}>Email<input required name="email" type="email" placeholder="you@company.com" className={field} /></label>
+        <label className={label}>Phone / WhatsApp<input name="phone" type="tel" placeholder="+971 ..." className={field} /></label>
+        <label className={label}>I am interested in
+          <select name="interest" className={field} defaultValue="Agro products">
+            <option>Agro products</option><option>Automobiles</option><option>Hotel and hospitality</option><option>Restaurant chain / franchise</option><option>Import / export services</option><option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label className={`${label} mt-4`}>Your requirement<textarea required name="message" rows="4" placeholder="Product, quantity, destination port, timeline" className={`${field} resize-y`} /></label>
+      {status === "error" && <p className="mt-4 rounded-lg bg-hib/10 px-4 py-3 text-sm text-hib" role="alert">{msg}</p>}
+      <button type="submit" disabled={status === "sending"} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-hib px-6 py-4 font-bold text-white shadow-lg transition hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 disabled:opacity-60">
+        {status === "sending" ? (<><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Sending enquiry</>) : "Send enquiry"}
+      </button>
+    </form>
+  );
+}
+
+/* ---------- page ---------- */
+function App() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [prog, setProg] = useState(0);
+  const [videoOk, setVideoOk] = useState(true);
+
+  useEffect(() => {
+    const on = () => {
+      setScrolled(window.scrollY > 40);
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      setProg(h > 0 ? (window.scrollY / h) * 100 : 0);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  const h2 = "font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl";
+  const tag = "inline-block rounded-full bg-hib/10 px-4 py-1.5 text-sm font-bold text-hib";
+  const tagDark = "inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold text-gold";
+
+  return (
+    <div className="bg-foam text-ink">
+      <div className="fixed inset-x-0 top-0 z-[60] h-1"><div className="h-full" style={{ width: `${prog}%`, background: `linear-gradient(90deg,${GOLD},${PINK})` }} /></div>
+
+      <header className="fixed inset-x-0 top-4 z-50 px-4">
+        <div className={`mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 text-white transition-all duration-300 sm:px-6 ${scrolled ? "bg-ink shadow-2xl" : "border border-white/25 bg-ink/40 backdrop-blur-md"}`}>
+          <a href="#top" className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full font-display text-lg font-extrabold text-ink" style={{ background: g(GOLD, PINK) }}>S</span>
+            <span className="hidden leading-tight sm:block"><span className="block font-display text-sm font-bold">Sukhras Tradelinks</span><span className="block text-[10px] text-white/70">LLP · Chennai</span></span>
+          </a>
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+            {nav.map(([l, h]) => (<a key={h} href={h} className="text-sm font-semibold text-white/90 transition hover:text-gold">{l}</a>))}
+          </nav>
+          <div className="flex items-center gap-3">
+            <a href="#contact" className="rounded-full bg-gold px-5 py-2.5 text-sm font-extrabold text-ink transition hover:brightness-110">Get a quote</a>
+            <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}><Icon d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} className="h-7 w-7" /></button>
+          </div>
+        </div>
+        {open && (
+          <div className="swap mx-auto mt-3 max-w-6xl rounded-3xl bg-ink p-4 text-white shadow-2xl lg:hidden">
+            {nav.map(([l, h]) => (<a key={h} href={h} onClick={() => setOpen(false)} className="block border-b border-white/10 px-3 py-3 font-semibold last:border-0">{l}</a>))}
+          </div>
+        )}
+      </header>
+
+      {/* hero */}
+      <section id="top" className="relative isolate overflow-hidden bg-ink pb-40 pt-36 text-white sm:pt-44">
+        <Photo srcs={["images/hero.jpg", IMG.hero]} alt="" eager className="absolute inset-0 -z-30 h-full w-full object-cover" />
+        {videoOk && (
+          <video className="absolute inset-0 -z-20 h-full w-full object-cover" autoPlay muted loop playsInline preload="auto" onError={() => setVideoOk(false)}>
+            <source src={HERO_VIDEO} type="video/mp4" onError={() => setVideoOk(false)} />
+          </video>
+        )}
+        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(110deg, rgba(6,43,58,.9) 0%, rgba(6,43,58,.7) 55%, rgba(14,124,134,.45) 100%)" }} />
+        <div className="glowdrift absolute -right-24 top-24 -z-10 h-[28rem] w-[28rem] rounded-full blur-3xl" style={{ background: "rgba(217,58,110,.35)" }} />
+        <div className="glowdrift absolute -left-24 bottom-10 -z-10 h-96 w-96 rounded-full blur-3xl" style={{ background: "rgba(244,183,63,.25)" }} />
+        <div className="kolam absolute inset-0 -z-10" style={{ opacity: 0.07 }} />
+
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-5">
+          <div className="lg:col-span-3">
+            <p className="hero-in inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold" style={{ animationDelay: ".05s" }}>
+              <span className="h-2 w-2 animate-pulse rounded-full bg-gold" /> Import · Export · Wholesale · Hospitality
+            </p>
+            <h1 className="hero-in mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl" style={{ animationDelay: ".2s" }}>
+              South India's spices, engines and hospitality, <span className="text-gold">delivered worldwide.</span>
+            </h1>
+            <p className="hero-in mt-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl" style={{ animationDelay: ".4s" }}>
+              Sukhras Tradelinks LLP sources, documents and ships agro products and automobiles from Chennai to buyers in over 25 countries.
+            </p>
+            <div className="hero-in mt-9 flex flex-wrap gap-4" style={{ animationDelay: ".6s" }}>
+              <a href="#contact" className="rounded-full bg-gold px-8 py-4 font-extrabold text-ink shadow-xl transition hover:-translate-y-1 hover:brightness-110">Request a quote</a>
+              <a href="#divisions" className="rounded-full border border-white/50 px-8 py-4 font-bold text-white transition hover:bg-white/15">Explore divisions</a>
+            </div>
+          </div>
+          <div className="hero-in flex justify-center lg:col-span-2 lg:justify-end" style={{ animationDelay: ".7s" }}><ShipmentCard /></div>
+        </div>
+        <Sea />
+      </section>
+
+      {/* stats */}
+      <div className="relative z-10 mx-auto -mt-14 max-w-6xl px-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-ink/10 shadow-2xl sm:grid-cols-4">
+          {[[25, "+", "Countries served"], [400, "+", "Containers shipped"], [12, "", "Years in trade"], [4, "", "Business divisions"]].map(([n, s, l]) => (
+            <div key={l} className="bg-white px-6 py-7 text-center">
+              <div className="font-display text-3xl font-extrabold text-peacock sm:text-4xl"><Counter to={n} suffix={s} /></div>
+              <div className="mt-1 text-sm font-semibold text-ink/70">{l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* marquee */}
+      <div className="mt-16 overflow-hidden bg-hib py-4 text-white" aria-hidden="true">
+        <div className="marquee flex w-max items-center gap-8 whitespace-nowrap font-display text-lg font-bold">
+          {Array.from({ length: 2 }).flatMap((_, k) => ["Rice", "Turmeric", "Pepper", "Cardamom", "Coconut", "Tea", "Cars", "Two-wheelers", "Auto spares", "Hotel stays", "Restaurants"].map((w) => (<span key={`${k}-${w}`} className="flex items-center gap-8">{w}<span className="text-gold">✦</span></span>)))}
+        </div>
+      </div>
+
+      {/* about */}
+      <section id="about" className="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-16 px-6 py-24 lg:grid-cols-2">
+        <Reveal>
+          <span className={tag}>About us</span>
+          <h2 className={`${h2} mt-5 text-ink`}>A Chennai trading house built on reliability</h2>
+          <p className="mt-6 text-lg leading-relaxed text-ink/80">
+            From our office in T Nagar, we connect Indian farms and manufacturers with buyers overseas, and bring quality goods into India. Alongside trade, our hotel and restaurant businesses keep us close to everyday customers.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {["Quality-checked cargo", "Complete export paperwork", "Competitive wholesale pricing", "On-time shipment tracking"].map((x) => (
+              <li key={x} className="flex items-center gap-3 font-bold text-ink"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-peacock text-white"><Icon d="M5 13l4 4L19 7" className="h-4 w-4" /></span>{x}</li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={150}>
+          <div className="relative">
+            <div className="relative h-72 overflow-hidden rounded-[2rem] shadow-2xl sm:h-96" style={{ background: INK }}>
+              <Photo srcs={["images/port.jpg", IMG.port]} alt="Container port at sunset" />
+            </div>
+            <div className="absolute -bottom-8 right-4 h-32 w-40 overflow-hidden rounded-2xl border-4 border-foam bg-ink shadow-2xl sm:h-40 sm:w-52"><Photo srcs={["images/farm.jpg", IMG.farmer]} alt="Farmer carrying rice seedlings" /></div>
+            <div className="absolute -bottom-6 left-6 rounded-2xl bg-hib px-6 py-5 text-white shadow-2xl"><div className="font-display text-4xl font-extrabold">12+</div><div className="text-sm font-semibold">years of trade experience</div></div>
+          </div>
+          <div className="mt-12 grid grid-cols-3 gap-4">
+            {[["Export", ["#0E7C86", "#0A4D5C"]], ["Import", ["#D93A6E", "#8F1F49"]], ["Wholesale", ["#E9A62B", "#B8730A"]]].map(([h, c]) => (
+              <Tilt key={h}><div className="rounded-2xl p-4 text-center font-display text-sm font-bold text-white shadow-xl sm:text-base" style={{ background: g(c[0], c[1]) }}>{h}</div></Tilt>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* divisions */}
+      <section id="divisions" className="scroll-mt-24 bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="max-w-2xl"><span className={tag}>Our divisions</span><h2 className={`${h2} mt-5 text-ink`}>Four businesses, one trusted partner</h2></Reveal>
+          <Divisions />
+        </div>
+      </section>
+
+      {/* products */}
+      <section id="products" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24">
+        <Reveal className="max-w-2xl"><span className={tag}>What we trade</span><h2 className={`${h2} mt-5 text-ink`}>Popular export lines</h2><p className="mt-4 text-lg text-ink/75">Ask us for samples, specifications and bulk pricing on any of these.</p></Reveal>
+        <div className="mt-14 grid grid-cols-2 gap-5 lg:grid-cols-4">
+          {products.map(([e, n, s, c], i) => (
+            <Reveal key={n} delay={(i % 4) * 90}>
+              <Tilt>
+                <a href="#contact" className="block h-full rounded-3xl p-6 text-white shadow-xl" style={{ background: g(c[0], c[1]) }}>
+                  <span className="block text-5xl">{e}</span>
+                  <h3 className="mt-6 font-display text-base font-bold text-white sm:text-lg">{n}</h3>
+                  <p className="mt-1 text-sm text-white/90">{s}</p>
+                </a>
+              </Tilt>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* photo banner */}
+      <section className="relative isolate overflow-hidden bg-ink py-28 text-white">
+        <Photo srcs={["images/banner.jpg", IMG.port2]} alt="Busy shipping port with cranes" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10" style={{ background: "linear-gradient(90deg, rgba(6,43,58,.92) 0%, rgba(6,43,58,.5) 100%)" }} />
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="max-w-2xl">
+            <h2 className={`${h2} text-white`}>Every shipment starts on a farm and ends at a port.</h2>
+            <p className="mt-5 text-lg text-white/90">We handle the journey in between, so you can focus on selling.</p>
+            <a href="#contact" className="mt-8 inline-block rounded-full bg-gold px-8 py-4 font-extrabold text-ink transition hover:-translate-y-1 hover:brightness-110">Start your order</a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* global reach */}
+      <section className="relative overflow-hidden bg-ink py-24 text-white">
+        <div className="glowdrift absolute -left-20 top-0 h-96 w-96 rounded-full blur-3xl" style={{ background: "rgba(14,124,134,.4)" }} />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
+          <Reveal>
+            <span className={tagDark}>Global reach</span>
+            <h2 className={`${h2} mt-5 text-white`}>From the Port of Chennai to the world</h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/85">Regular sailings and air freight connect us with the Gulf, Europe, South-East Asia, Africa and Australia, so your cargo moves on reliable routes.</p>
+            <div className="mt-8 flex flex-wrap gap-3">{ports.map((p) => (<span key={p.name} className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-bold text-white">{p.name}</span>))}</div>
+          </Reveal>
+          <Reveal delay={150}><div className="rounded-[2rem] border border-white/20 bg-white/5 p-5"><RouteMap /></div></Reveal>
+        </div>
+      </section>
+
+      {/* services */}
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24">
+        <Reveal className="max-w-2xl"><span className={tag}>Services</span><h2 className={`${h2} mt-5 text-ink`}>Everything between order and arrival</h2></Reveal>
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map(([h, p, ic], i) => (
+            <Reveal key={h} delay={(i % 3) * 100}>
+              <div className="group h-full rounded-3xl bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-2 hover:bg-ink hover:shadow-2xl">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-peacock/10 text-peacock transition group-hover:bg-gold group-hover:text-ink"><Icon d={ic} className="h-7 w-7" /></span>
+                <h3 className="mt-6 font-display text-lg font-bold text-ink transition group-hover:text-white">{h}</h3>
+                <p className="mt-2 leading-relaxed text-ink/75 transition group-hover:text-white/85">{p}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* process */}
+      <section id="process" className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="mx-auto max-w-2xl text-center"><span className={tag}>How it works</span><h2 className={`${h2} mt-5 text-ink`}>Four steps from enquiry to delivery</h2></Reveal>
+          <div className="relative mt-16 grid gap-10 md:grid-cols-4">
+            <div className="absolute hidden h-0.5 md:block" style={{ left: "12%", right: "12%", top: 32, background: `linear-gradient(90deg,${TEAL},${GOLD},${PINK})` }} />
+            {steps.map(([h, p], i) => (
+              <Reveal key={h} delay={i * 130} className="relative text-center">
+                <span className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full font-display text-2xl font-extrabold text-white shadow-xl ring-8 ring-white" style={{ background: [TEAL, "#2E9F6E", "#E58E1A", PINK][i] }}>{i + 1}</span>
+                <h3 className="mt-6 font-display text-lg font-bold text-ink">{h}</h3>
+                <p className="mt-2 leading-relaxed text-ink/75">{p}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* testimonials */}
+      <section id="testimonials" className="relative scroll-mt-24 overflow-hidden bg-peacock py-24 text-white">
+        <div className="kolam absolute inset-0" style={{ opacity: 0.12 }} />
+        <div className="relative mx-auto max-w-7xl px-6">
+          <Reveal className="max-w-2xl"><span className={tagDark}>Testimonials</span><h2 className={`${h2} mt-5 text-white`}>What our partners say</h2></Reveal>
+          <Testimonials />
+        </div>
+      </section>
+
+      {/* contact */}
+      <section id="contact" className="relative scroll-mt-16 overflow-hidden bg-ink py-24 text-white">
+        <div className="glowdrift absolute -right-24 top-10 h-96 w-96 rounded-full blur-3xl" style={{ background: "rgba(217,58,110,.3)" }} />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-5">
+          <Reveal className="lg:col-span-2">
+            <span className={tagDark}>Contact</span>
+            <h2 className={`${h2} mt-5 text-white`}>Ready to ship? Tell us what you need.</h2>
+            <p className="mt-4 text-lg text-white/85">Share the product, quantity and destination. We reply with pricing and shipping options within one working day.</p>
+            <dl className="mt-9 space-y-6">
+              {[["Visit us", CONTACT.address, "M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"], ["Call us", CONTACT.phone, "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"], ["Email us", CONTACT.email, "M3 6h18v12H3zM3 7l9 6 9-6"]].map(([k, v, ic]) => (
+                <div key={k} className="flex items-start gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold text-ink"><Icon d={ic} className="h-5 w-5" /></span>
+                  <div><dt className="text-sm text-white/70">{k}</dt><dd className="font-bold text-white">{v}</dd></div>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+          <Reveal className="lg:col-span-3" delay={150}><ContactForm /></Reveal>
+        </div>
+      </section>
+
+      {/* footer */}
+      <footer className="relative overflow-hidden bg-deep text-white/75">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-10 pt-16 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="flex items-center gap-3 text-white"><span className="flex h-11 w-11 items-center justify-center rounded-full font-display text-lg font-extrabold text-ink" style={{ background: g(GOLD, PINK) }}>S</span><span className="font-display font-bold">Sukhras Tradelinks LLP</span></div>
+            <p className="mt-4 text-sm leading-relaxed">Import, export and wholesale trading of agro products and automobiles, with hotel and restaurant businesses in Chennai.</p>
+          </div>
+          <div><h4 className="font-display text-sm font-bold text-white">Divisions</h4><ul className="mt-4 space-y-2 text-sm">{divisions.map((d) => (<li key={d.key}><a href="#divisions" className="transition hover:text-gold">{d.title}</a></li>))}</ul></div>
+          <div><h4 className="font-display text-sm font-bold text-white">Company</h4><ul className="mt-4 space-y-2 text-sm">{nav.map(([l, h]) => (<li key={h}><a href={h} className="transition hover:text-gold">{l}</a></li>))}</ul></div>
+          <div><h4 className="font-display text-sm font-bold text-white">Contact</h4><ul className="mt-4 space-y-2 text-sm"><li>{CONTACT.address}</li><li>{CONTACT.phone}</li><li>{CONTACT.email}</li><li>{CONTACT.hours}</li></ul></div>
+        </div>
+        <div className="pointer-events-none select-none text-center font-display font-extrabold leading-none text-white/5" style={{ fontSize: "18vw" }} aria-hidden="true">SUKHRAS</div>
+        <div className="border-t border-white/10 py-6 text-center text-sm">&copy; {new Date().getFullYear()} Sukhras Tradelinks LLP. All rights reserved.</div>
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
